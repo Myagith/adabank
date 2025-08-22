@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Delete Bank - Coris Bank{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">Delete Bank</h2>
+<p>Are you sure you want to delete "{{ object }}"?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Delete</button>
+  <a class="btn btn-outline-secondary" href="{% url 'banks_list' %}">Cancel</a>
+</form>
+{% endblock %}

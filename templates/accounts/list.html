@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Accounts - Coris Bank{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5">Accounts</h2>
+  <a class="btn btn-sm btn-success" href="{% url 'accounts_create' %}">Open Account</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3"><input class="form-control" type="text" name="account_number__icontains" placeholder="Account number" value="{{ request.GET.account_number__icontains }}"></div>
+  <div class="col-md-3">
+    <select class="form-select" name="account_type__exact">
+      <option value="">Type</option>
+      <option value="CHECKING">Checking</option>
+      <option value="SAVINGS">Savings</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="status__exact">
+      <option value="">Status</option>
+      <option value="OPEN">Open</option>
+      <option value="CLOSED">Closed</option>
+    </select>
+  </div>
+  <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Customer</th><th>Type</th><th>Balance</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for a in accounts %}
+    <tr>
+      <td><a href="{% url 'accounts_detail' a.pk %}">{{ a.account_number }}</a></td>
+      <td><a href="{% url 'accounts_by_customer' a.customer.id %}">{{ a.customer }}</a></td>
+      <td>{{ a.account_type }}</td>
+      <td>{{ a.balance }}</td>
+      <td>{{ a.status }}</td>
+      <td class="text-end">
+        {% if a.status == 'OPEN' %}
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'accounts_close' a.pk %}">Close</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-center">No accounts</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

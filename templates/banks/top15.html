@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Top 15 Banks - Coris Bank{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">Top 15 Banks by Customers</h2>
+<table class="table table-striped">
+  <thead><tr><th>Bank</th><th>Customers</th></tr></thead>
+  <tbody>
+  {% for bank in banks %}
+    <tr><td>{{ bank.name }}</td><td>{{ bank.num_customers }}</td></tr>
+  {% empty %}
+    <tr><td colspan="2" class="text-center">No data</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

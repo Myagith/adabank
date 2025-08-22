@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Customers - Coris Bank{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5">Customers</h2>
+  <a class="btn btn-sm btn-success" href="{% url 'customers_create' %}">New Customer</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3"><input class="form-control" type="text" name="last_name__icontains" placeholder="Last name" value="{{ request.GET.last_name__icontains }}"></div>
+  <div class="col-md-3"><input class="form-control" type="text" name="first_name__icontains" placeholder="First name" value="{{ request.GET.first_name__icontains }}"></div>
+  <div class="col-md-3"><input class="form-control" type="text" name="email__icontains" placeholder="Email" value="{{ request.GET.email__icontains }}"></div>
+  <div class="col-md-3"><input class="form-control" type="text" name="customer_number__icontains" placeholder="Customer number" value="{{ request.GET.customer_number__icontains }}"></div>
+  <div class="col-md-3 mt-2"><button class="btn btn-primary" type="submit">Search</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Bank</th><th></th></tr></thead>
+  <tbody>
+  {% for c in customers %}
+    <tr>
+      <td>{{ c.customer_number }}</td>
+      <td>{{ c.last_name }} {{ c.first_name }}</td>
+      <td>{{ c.email }}</td>
+      <td><a href="{% url 'customers_by_bank' c.bank.id %}">{{ c.bank.name }}</a></td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'customers_update' c.pk %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'customers_delete' c.pk %}">Delete</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="text-center">No customers</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
