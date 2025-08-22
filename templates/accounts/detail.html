@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Account Details - Coris Bank{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">Account {{ account.account_number }}</h2>
+<ul class="list-group mb-3">
+  <li class="list-group-item">Customer: {{ account.customer }}</li>
+  <li class="list-group-item">Type: {{ account.account_type }}</li>
+  <li class="list-group-item">Balance: {{ account.balance }}</li>
+  <li class="list-group-item">Status: {{ account.status }}</li>
+</ul>
+<a class="btn btn-sm btn-outline-primary" href="/transactions/?account__id__exact={{ account.id }}">View Transactions</a>
+{% endblock %}
